@@ -49,6 +49,9 @@ next-env.d.ts
 .turbo
 .eslintcache
 
+# agent planning (local)
+.planning/
+
 # editors (config local; regras do projeto podem ir em .cursor/rules)
 .idea/
 *.swp

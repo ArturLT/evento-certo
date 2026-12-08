@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { Store } from "@/data/stores";
+import type { Store } from "@/lib/stores";
 
 type StoreGalleryProps = {
   store: Store;

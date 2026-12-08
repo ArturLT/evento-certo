@@ -1,18 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AppShell } from "@/components/AppShell";
-import { StoreGallery } from "@/components/StoreGallery";
-import { getStoreBySlug, stores } from "@/data/stores";
-
-type PageProps = {
-  params: Promise<{ slug: string }>;
-};
+import { getStoreBySlug, stores } from "@/lib/stores";
+import { StoreGallery } from "./_components/StoreGallery";
 
 export function generateStaticParams() {
-  return stores.map((s) => ({ slug: s.slug }));
+  return stores.map((store) => ({ slug: store.slug }));
 }
 
-export default async function StorePage({ params }: PageProps) {
+export default async function StorePage({
+  params,
+}: PageProps<"/lojas/[slug]">) {
   const { slug } = await params;
   const store = getStoreBySlug(slug);
 
@@ -21,7 +18,7 @@ export default async function StorePage({ params }: PageProps) {
   }
 
   return (
-    <AppShell contentClassName="app-content--store">
+    <div className="app-content--store">
       <StoreGallery store={store} />
       <h2 className="script-heading store-name">{store.name}</h2>
       <p className="body-text store-presentation">{store.presentation}</p>
@@ -39,6 +36,6 @@ export default async function StorePage({ params }: PageProps) {
       >
         Agendamento
       </Link>
-    </AppShell>
+    </div>
   );
 }

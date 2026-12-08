@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Great_Vibes, Cormorant_Garamond } from "next/font/google";
+import { SiteShell } from "./_components/SiteShell";
 import "./globals.css";
 
 const script = Great_Vibes({
@@ -27,7 +28,10 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+  hero,
+}: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
@@ -35,7 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full">
-        <div className="app-frame">{children}</div>
+        <div className="app-frame">
+          <SiteShell hero={hero}>{children}</SiteShell>
+        </div>
       </body>
     </html>
   );

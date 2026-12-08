@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { Valance } from "@/components/Valance";
+import { Valance } from "./Valance";
 
 const titleVariants: Variants = {
   raised: { y: -78, opacity: 0, rotate: -7 },
@@ -36,10 +37,11 @@ const hangFromTop = { originY: 0 };
 
 type DrapedHeaderProps = {
   title: string;
-  variant?: "home" | "page";
 };
 
-export function DrapedHeader({ title, variant = "page" }: DrapedHeaderProps) {
+export function DrapedHeader({ title }: DrapedHeaderProps) {
+  const pathname = usePathname();
+  const variant = pathname === "/" ? "home" : "page";
   const reduceMotion = useReducedMotion();
   const titleContent = <Link href="/">{title}</Link>;
 
