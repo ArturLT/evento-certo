@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="600" fill="#f4ece4"/>
+  <rect y="340" width="800" height="260" fill="#e3d3c5"/>
+  <rect x="80" y="90" width="280" height="200" rx="8" fill="#d7c4e6"/>
+  <rect x="96" y="106" width="248" height="168" rx="4" fill="#c5dff0"/>
+  <rect x="430" y="180" width="260" height="170" rx="6" fill="#c9b29a"/>
+  <rect x="448" y="198" width="224" height="118" fill="#ead9c8"/>
+  <ellipse cx="200" cy="470" rx="90" ry="18" fill="#cbb8a8"/>
+  <rect x="155" y="300" width="90" height="160" rx="6" fill="#b08968"/>
+  <rect x="560" y="250" width="70" height="210" rx="8" fill="#8aa07a"/>
+</svg>
