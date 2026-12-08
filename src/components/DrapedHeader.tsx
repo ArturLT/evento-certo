@@ -1,0 +1,70 @@
+"use client";
+
+import Link from "next/link";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { Valance } from "@/components/Valance";
+
+const titleVariants: Variants = {
+  raised: { y: -78, opacity: 0, rotate: -7 },
+  lowered: {
+    y: 0,
+    opacity: 1,
+    rotate: 0,
+    transition: {
+      y: { type: "spring", stiffness: 170, damping: 11, delay: 0.3 },
+      rotate: { type: "spring", stiffness: 70, damping: 4.5, delay: 0.3 },
+      opacity: { duration: 0.25, delay: 0.3 },
+    },
+  },
+};
+
+const ornamentVariants: Variants = {
+  raised: { y: -46, opacity: 0, scaleX: 0.3 },
+  lowered: {
+    y: 0,
+    opacity: 1,
+    scaleX: 1,
+    transition: {
+      y: { type: "spring", stiffness: 220, damping: 10, delay: 0.75 },
+      scaleX: { type: "spring", stiffness: 120, damping: 14, delay: 0.85 },
+      opacity: { duration: 0.2, delay: 0.75 },
+    },
+  },
+};
+
+const hangFromTop = { originY: 0 };
+
+type DrapedHeaderProps = {
+  title: string;
+  variant?: "home" | "page";
+};
+
+export function DrapedHeader({ title, variant = "page" }: DrapedHeaderProps) {
+  const reduceMotion = useReducedMotion();
+  const titleContent = <Link href="/">{title}</Link>;
+
+  return (
+    <motion.header
+      className={`app-header app-header--${variant}`}
+      initial={reduceMotion ? false : "raised"}
+      whileInView="lowered"
+      viewport={{ once: true, amount: 0.5 }}
+    >
+      <Valance />
+      {variant === "page" ? (
+        <motion.h1 className="app-title" variants={titleVariants} style={hangFromTop}>
+          {titleContent}
+        </motion.h1>
+      ) : (
+        <motion.p className="app-title" variants={titleVariants} style={hangFromTop}>
+          {titleContent}
+        </motion.p>
+      )}
+      <motion.span
+        className="app-title-ornament"
+        variants={ornamentVariants}
+        aria-hidden
+      />
+    </motion.header>
+  );
+}
