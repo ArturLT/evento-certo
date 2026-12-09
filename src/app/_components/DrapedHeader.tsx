@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { getStoreFromPathname, storeTagSlug } from "@/lib/stores";
 import { Valance } from "./Valance";
 
 const titleVariants: Variants = {
@@ -41,27 +42,25 @@ type DrapedHeaderProps = {
 
 export function DrapedHeader({ title }: DrapedHeaderProps) {
   const pathname = usePathname();
-  const variant = pathname === "/" ? "home" : "page";
+  const isHome = pathname === "/";
   const reduceMotion = useReducedMotion();
   const titleContent = <Link href="/">{title}</Link>;
+  const TitleTag = isHome ? motion.p : motion.h1;
+  const dominantTag = getStoreFromPathname(pathname)?.tags[0];
+  const tagClass = dominantTag ? `app-header--tag-${storeTagSlug(dominantTag)}` : "";
 
   return (
     <motion.header
-      className={`app-header app-header--${variant}`}
+      className={`app-header app-header--${isHome ? "home" : "page"} ${tagClass}`.trim()}
       initial={reduceMotion ? false : "raised"}
-      whileInView="lowered"
-      viewport={{ once: true, amount: 0.5 }}
+      animate={isHome ? undefined : "lowered"}
+      whileInView={isHome ? "lowered" : undefined}
+      viewport={isHome ? { once: true, amount: 0.2 } : undefined}
     >
       <Valance />
-      {variant === "page" ? (
-        <motion.h1 className="app-title" variants={titleVariants} style={hangFromTop}>
-          {titleContent}
-        </motion.h1>
-      ) : (
-        <motion.p className="app-title" variants={titleVariants} style={hangFromTop}>
-          {titleContent}
-        </motion.p>
-      )}
+      <TitleTag className="app-title" variants={titleVariants} style={hangFromTop}>
+        {titleContent}
+      </TitleTag>
       <motion.span
         className="app-title-ornament"
         variants={ornamentVariants}

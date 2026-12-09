@@ -1,5 +1,6 @@
 import { projectIntro } from "@/lib/content";
 import { DrapedHeader } from "./DrapedHeader";
+import { HomeHeroSlot } from "./HomeHeroSlot";
 import { NavTabs } from "./NavTabs";
 
 type SiteShellProps = {
@@ -10,7 +11,7 @@ type SiteShellProps = {
 export function SiteShell({ hero, children }: SiteShellProps) {
   return (
     <div className="app-shell">
-      {hero}
+      <HomeHeroSlot>{hero}</HomeHeroSlot>
       <div className="app-top">
         <DrapedHeader title={projectIntro.title} />
         <NavTabs />
