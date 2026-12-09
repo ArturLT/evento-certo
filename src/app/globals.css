@@ -773,6 +773,235 @@ body {
   text-align: center;
 }
 
+.store-contact {
+  text-align: center;
+  color: var(--muted);
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+}
+
+.store-catalog {
+  margin-top: 0.7rem;
+}
+
+.store-catalog-kicker {
+  margin: 0.15rem 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.store-catalog-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  list-style: none;
+}
+
+.store-catalog-chip {
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+
+.store-color-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  list-style: none;
+}
+
+.store-color-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.store-color-swatch {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(80, 55, 90, 0.2);
+}
+
+.lojas-dev-link-wrap {
+  display: flex;
+  justify-content: center;
+  margin: -0.4rem 0 1.1rem;
+}
+
+.lojas-dev-link {
+  color: var(--ink);
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(184, 150, 201, 0.7);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.store-form-note,
+.store-form-hint {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.store-form-textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.store-form-fieldset {
+  margin: 0;
+  padding: 0.85rem 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.store-form-legend,
+.store-form-sub {
+  font-weight: 600;
+  margin: 0.2rem 0 0.35rem;
+}
+
+.store-form-tags,
+.store-form-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.store-form-tag,
+.store-form-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--line);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  color: inherit;
+}
+
+.store-form-tag.is-selected,
+.store-form-tag:has(:checked) {
+  background: var(--lilac);
+  border-color: #c9aad8;
+}
+
+.store-form-catalog,
+.store-form-catalog-block {
+  display: none;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.store-form:has([name="especializacao"][value="Doces"]:checked)
+  .store-form-catalog-block[data-kind="Doces"],
+.store-form:has([name="especializacao"][value="Ornamentação"]:checked)
+  .store-form-catalog-block[data-kind="Ornamentação"],
+.store-form:has([name="especializacao"][value="Arranjos"]:checked)
+  .store-form-catalog-block[data-kind="Arranjos"],
+.store-form:has([name="especializacao"][value="Estruturas"]:checked)
+  .store-form-catalog-block[data-kind="Estruturas"],
+.store-form:has([name="especializacao"][value="Tecidos"]:checked)
+  .store-form-catalog-block[data-kind="Tecidos"],
+.store-form:has([name="especializacao"][value="Pintura"]:checked)
+  .store-form-catalog-block[data-kind="Pintura"],
+.store-form:has([name="especializacao"][value="Brinquedos"]:checked)
+  .store-form-catalog-block[data-kind="Brinquedos"],
+.store-form:has([name="especializacao"][value="Sons"]:checked)
+  .store-form-catalog-block[data-kind="Sons"],
+.store-form:has([name="especializacao"][value="Fotos"]:checked)
+  .store-form-catalog-block[data-kind="Fotos"] {
+  display: flex;
+}
+
+.store-form-register {
+  padding: 0.85rem 0.9rem 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.store-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.store-form-row {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.7rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px dashed rgba(184, 150, 201, 0.45);
+}
+
+.store-form-row--color {
+  grid-template-columns: 1fr auto;
+}
+
+.store-form-swatch {
+  width: 3.2rem;
+  height: 2.4rem;
+  padding: 0.2rem;
+}
+
+.store-form-add,
+.store-form-remove {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+}
+
+.store-form-add {
+  border: 1px dashed rgba(141, 108, 161, 0.5);
+  background: transparent;
+  color: var(--ink);
+}
+
+.store-form-remove {
+  justify-self: start;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.store-form-error {
+  color: #7a3048;
+  margin: 0;
+}
+
+.store-form-back {
+  display: block;
+  text-align: center;
+  margin: 1.2rem 0 0.4rem;
+  color: var(--muted);
+}
+
+.btn-agendamento:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

@@ -1,26 +1,38 @@
+import { Suspense } from "react";
 import { agendamentoIntro } from "@/lib/content";
-import { stores } from "@/lib/stores";
+import { getAllStores } from "@/lib/store-repository";
 import { AgendamentoForm } from "./_components/AgendamentoForm";
 
-export default async function AgendamentoPage({
+export default function AgendamentoPage({
   searchParams,
 }: PageProps<"/agendamento">) {
+  return (
+    <Suspense fallback={<p className="body-text">{agendamentoIntro}</p>}>
+      <AgendamentoBody searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function AgendamentoBody({
+  searchParams,
+}: {
+  searchParams: PageProps<"/agendamento">["searchParams"];
+}) {
   const query = await searchParams;
   const lojaSlug = typeof query.loja === "string" ? query.loja : "";
-  const selected = lojaSlug
-    ? stores.find((store) => store.slug === lojaSlug)
-    : undefined;
+  const stores = getAllStores();
+  const selected = stores.find((store) => store.slug === lojaSlug);
 
   return (
     <>
       <p className="body-text">{agendamentoIntro}</p>
-      {selected && (
+      {selected ? (
         <p className="body-text agendamento-selected">
           Loja selecionada:{" "}
           <span className="script-heading">{selected.name}</span>
         </p>
-      )}
-      <AgendamentoForm selectedSlug={lojaSlug} />
+      ) : null}
+      <AgendamentoForm selectedSlug={lojaSlug} stores={stores} />
     </>
   );
 }

@@ -1,10 +1,11 @@
-import { stores } from "@/lib/stores";
+import type { Store } from "@/lib/stores";
 
 type AgendamentoFormProps = {
   selectedSlug: string;
+  stores: Store[];
 };
 
-export function AgendamentoForm({ selectedSlug }: AgendamentoFormProps) {
+export function AgendamentoForm({ selectedSlug, stores }: AgendamentoFormProps) {
   return (
     <form className="agendamento-form" action="#" method="get">
       <label className="body-text">
