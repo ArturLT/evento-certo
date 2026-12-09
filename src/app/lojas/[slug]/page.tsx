@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStoreBySlug, stores } from "@/lib/stores";
+import { StoreTags } from "../_components/StoreTags";
 import { StoreGallery } from "./_components/StoreGallery";
 
 export function generateStaticParams() {
@@ -21,6 +22,7 @@ export default async function StorePage({
     <div className="app-content--store">
       <StoreGallery store={store} />
       <h2 className="script-heading store-name">{store.name}</h2>
+      <StoreTags tags={store.tags} className="store-tags--detail" />
       <p className="body-text store-presentation">{store.presentation}</p>
       <div className="store-topics">
         <p className="body-text store-topics-label">Tópicos da loja</p>

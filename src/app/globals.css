@@ -161,11 +161,113 @@ body {
 /* ---------- Páginas internas: bandô de tecido ---------- */
 
 .app-header {
+  --fabric-light: #efe2f4;
+  --fabric-mid: #dcc4e7;
+  --fabric-deep: #c3a3d3;
+  --fabric-stroke: #8d6ca1;
+  --fabric-pleat: #e3cdec;
+  --fabric-pleat-dark: #d3b8e0;
+  --fabric-highlight: #f4eaf7;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: env(safe-area-inset-top, 0px) 0 0.9rem;
   text-align: center;
+  transition:
+    --fabric-light 0.45s ease,
+    --fabric-mid 0.45s ease,
+    --fabric-deep 0.45s ease,
+    --fabric-stroke 0.45s ease;
+}
+
+.app-header--tag-doces {
+  --fabric-light: #fbe8ee;
+  --fabric-mid: #f4c5d2;
+  --fabric-deep: #e59aaf;
+  --fabric-stroke: #c45d7a;
+  --fabric-pleat: #f3c5d2;
+  --fabric-pleat-dark: #e8a3b5;
+  --fabric-highlight: #fff4f7;
+}
+
+.app-header--tag-ornamentacao {
+  --fabric-light: #efe2f4;
+  --fabric-mid: #dcc4e7;
+  --fabric-deep: #c3a3d3;
+  --fabric-stroke: #8d6ca1;
+  --fabric-pleat: #e3cdec;
+  --fabric-pleat-dark: #d3b8e0;
+  --fabric-highlight: #f4eaf7;
+}
+
+.app-header--tag-arranjos {
+  --fabric-light: #e8f4e6;
+  --fabric-mid: #c5e3c1;
+  --fabric-deep: #8fc48a;
+  --fabric-stroke: #3d7a48;
+  --fabric-pleat: #cfe6cc;
+  --fabric-pleat-dark: #9fc89a;
+  --fabric-highlight: #f3faf2;
+}
+
+.app-header--tag-estruturas {
+  --fabric-light: #f3e6d6;
+  --fabric-mid: #e0c4a0;
+  --fabric-deep: #c9a882;
+  --fabric-stroke: #8a5e32;
+  --fabric-pleat: #e6d0b4;
+  --fabric-pleat-dark: #c9a882;
+  --fabric-highlight: #faf3ea;
+}
+
+.app-header--tag-tecidos {
+  --fabric-light: #e6eef8;
+  --fabric-mid: #c4d4ee;
+  --fabric-deep: #8fa8d4;
+  --fabric-stroke: #3d5c96;
+  --fabric-pleat: #cddced;
+  --fabric-pleat-dark: #a3b9db;
+  --fabric-highlight: #f3f7fc;
+}
+
+.app-header--tag-pintura {
+  --fabric-light: #fbe9d8;
+  --fabric-mid: #f0c89a;
+  --fabric-deep: #e2b07e;
+  --fabric-stroke: #b06e2e;
+  --fabric-pleat: #f0d0aa;
+  --fabric-pleat-dark: #e2b07e;
+  --fabric-highlight: #fff6eb;
+}
+
+.app-header--tag-brinquedos {
+  --fabric-light: #fbf3cc;
+  --fabric-mid: #efd56e;
+  --fabric-deep: #d4b43a;
+  --fabric-stroke: #8a6c12;
+  --fabric-pleat: #f0e08a;
+  --fabric-pleat-dark: #e0c45c;
+  --fabric-highlight: #fffbeb;
+}
+
+.app-header--tag-sons {
+  --fabric-light: #def3f0;
+  --fabric-mid: #a9d8d1;
+  --fabric-deep: #6fb8ae;
+  --fabric-stroke: #2a7a72;
+  --fabric-pleat: #bfe3de;
+  --fabric-pleat-dark: #8fc4bb;
+  --fabric-highlight: #f1faf8;
+}
+
+.app-header--tag-fotos {
+  --fabric-light: #f6e6db;
+  --fabric-mid: #e4c3ae;
+  --fabric-deep: #d4b09a;
+  --fabric-stroke: #8a5846;
+  --fabric-pleat: #e8cfc0;
+  --fabric-pleat-dark: #d4b09a;
+  --fabric-highlight: #fbf4ef;
 }
 
 .app-top {
@@ -209,9 +311,9 @@ body {
   background: linear-gradient(
       90deg,
       transparent,
-      rgba(141, 108, 161, 0.5) 30%,
+      var(--fabric-stroke) 30%,
       transparent 42% 58%,
-      rgba(141, 108, 161, 0.5) 70%,
+      var(--fabric-stroke) 70%,
       transparent
     )
     center / 100% 1px no-repeat;
@@ -224,7 +326,7 @@ body {
   top: 50%;
   width: 7px;
   height: 7px;
-  background: #b896c9;
+  background: var(--fabric-mid);
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
@@ -515,10 +617,13 @@ body {
 .store-list-card {
   display: grid;
   grid-template-columns: 92px 1fr;
-  grid-template-rows: auto auto;
+  grid-template-areas:
+    "tags tags"
+    "thumb name"
+    "thumb blurb";
   column-gap: 0.85rem;
-  row-gap: 0.2rem;
-  padding: 0.7rem;
+  row-gap: 0.28rem;
+  padding: 0.55rem 0.7rem 0.7rem;
   background: rgba(255, 255, 255, 0.62);
   border-radius: 18px;
   border: 1px solid var(--line);
@@ -529,9 +634,13 @@ body {
   box-shadow: 0 8px 22px rgba(80, 50, 90, 0.06);
 }
 
+.store-list-card > .store-tags {
+  grid-area: tags;
+}
+
 .store-list-thumb {
   position: relative;
-  grid-row: span 2;
+  grid-area: thumb;
   width: 92px;
   height: 92px;
   border-radius: 14px;
@@ -540,12 +649,98 @@ body {
 }
 
 .store-list-name {
+  grid-area: name;
   font-size: 1.45rem;
   color: var(--ink);
+  line-height: 1.15;
+  min-width: 0;
   align-self: end;
 }
 
+.store-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store-tag {
+  flex: 0 0 auto;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.store-tag--doces {
+  background: #f8d4de;
+  border-color: #e8a3b5;
+  color: #7a3048;
+}
+
+.store-tag--ornamentacao {
+  background: #e8d4ef;
+  border-color: #c9aad8;
+  color: #5c3d70;
+}
+
+.store-tag--arranjos {
+  background: #d7ead4;
+  border-color: #9fc89a;
+  color: #2f5c38;
+}
+
+.store-tag--estruturas {
+  background: #ead9c4;
+  border-color: #c9a882;
+  color: #6a4a28;
+}
+
+.store-tag--tecidos {
+  background: #d5e2f4;
+  border-color: #a3b9db;
+  color: #2f4a78;
+}
+
+.store-tag--pintura {
+  background: #f6dcc4;
+  border-color: #e2b07e;
+  color: #7a4a22;
+}
+
+.store-tag--brinquedos {
+  background: #f7e6a8;
+  border-color: #e0c45c;
+  color: #6b5410;
+}
+
+.store-tag--sons {
+  background: #cfe8e4;
+  border-color: #8fc4bb;
+  color: #1f5c56;
+}
+
+.store-tag--fotos {
+  background: #f0ddd0;
+  border-color: #d4b09a;
+  color: #6d4334;
+}
+
+.store-tags--detail {
+  justify-content: center;
+  margin: 0.15rem 0 0.2rem;
+}
+
 .store-list-blurb {
+  grid-area: blurb;
   font-size: 0.84rem;
   line-height: 1.45;
 }

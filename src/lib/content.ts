@@ -5,7 +5,7 @@ Aqui você descobre ambientes inspiradores, conhece o trabalho de cada ateliê e
 agendar uma visita ou consultoria sem sair de casa.
 
 Deslize as fotos na página inicial para ver destaques recentes. Na aba Lojas, 
-explore três empresas parceiras (dados fictícios para demonstração) com galerias, 
+explore cinco empresas parceiras (dados fictícios para demonstração) com galerias, 
 apresentação e principais serviços.`,
 };
 

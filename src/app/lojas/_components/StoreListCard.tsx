@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Store } from "@/lib/stores";
+import { StoreTags } from "./StoreTags";
 
 type StoreListCardProps = {
   store: Store;
@@ -9,6 +10,7 @@ type StoreListCardProps = {
 export function StoreListCard({ store }: StoreListCardProps) {
   return (
     <Link href={`/lojas/${store.slug}`} className="store-list-card">
+      <StoreTags tags={store.tags} />
       <div className="store-list-thumb">
         <Image
           src={store.images[0].src}

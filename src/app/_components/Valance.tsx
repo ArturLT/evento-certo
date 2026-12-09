@@ -49,8 +49,8 @@ function Tassel({ x, order }: { x: number; order: number }) {
   return (
     <g transform={`translate(${x} ${TOP + 6})`}>
       <motion.g variants={tasselVariants} custom={order} style={swagOrigin}>
-        <path d="M0 0V14" stroke="#8d6ca1" strokeWidth="1.2" />
-        <circle cx="0" cy="17" r="4" fill="#a685b9" />
+        <path d="M0 0V14" stroke="var(--fabric-stroke)" strokeWidth="1.2" />
+        <circle cx="0" cy="17" r="4" fill="var(--fabric-mid)" />
         <path d="M-4 20L-6 40H6L4 20Z" fill="url(#valance-tassel)" />
         <path
           d="M-3 24V39M0 24V40M3 24V39"
@@ -73,13 +73,13 @@ export function Valance() {
     >
       <defs>
         <linearGradient id="valance-swag" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#efe2f4" />
-          <stop offset="0.6" stopColor="#dcc4e7" />
-          <stop offset="1" stopColor="#c3a3d3" />
+          <stop offset="0" stopColor="var(--fabric-light)" />
+          <stop offset="0.6" stopColor="var(--fabric-mid)" />
+          <stop offset="1" stopColor="var(--fabric-deep)" />
         </linearGradient>
         <linearGradient id="valance-tassel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#b896c9" />
-          <stop offset="1" stopColor="#8d6ca1" />
+          <stop offset="0" stopColor="var(--fabric-mid)" />
+          <stop offset="1" stopColor="var(--fabric-stroke)" />
         </linearGradient>
         <pattern
           id="valance-pleats"
@@ -87,9 +87,9 @@ export function Valance() {
           height="20"
           patternUnits="userSpaceOnUse"
         >
-          <rect width="12" height="20" fill="#e3cdec" />
-          <rect width="4" height="20" fill="#d3b8e0" />
-          <rect x="4" width="1" height="20" fill="#f4eaf7" />
+          <rect width="12" height="20" fill="var(--fabric-pleat)" />
+          <rect width="4" height="20" fill="var(--fabric-pleat-dark)" />
+          <rect x="4" width="1" height="20" fill="var(--fabric-highlight)" />
         </pattern>
         <filter id="valance-shadow" x="-5%" y="-20%" width="110%" height="160%">
           <feDropShadow
@@ -114,7 +114,7 @@ export function Valance() {
             <path
               d={`${swagCurve(from, to, depth)}Z`}
               fill="url(#valance-swag)"
-              stroke="#b896c9"
+              stroke="var(--fabric-mid)"
               strokeWidth="0.8"
             />
             {[0.78, 0.56, 0.34].map((k) => (
@@ -122,7 +122,7 @@ export function Valance() {
                 key={k}
                 d={swagCurve(from + 6, to - 6, TOP + (depth - TOP) * k)}
                 fill="none"
-                stroke={k === 0.56 ? "#a685b9" : "#fff"}
+                stroke={k === 0.56 ? "var(--fabric-stroke)" : "#fff"}
                 strokeOpacity={k === 0.56 ? 0.35 : 0.6}
                 strokeWidth="1"
               />
@@ -137,7 +137,7 @@ export function Valance() {
             />
           </motion.g>
         ))}
-        <rect x="0" y="0" width="400" height="3" fill="#8d6ca1" />
+        <rect x="0" y="0" width="400" height="3" fill="var(--fabric-stroke)" />
       </g>
 
       <Tassel x={135} order={0} />
